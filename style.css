@@ -1,0 +1,32 @@
+/* Mobile-first default layout */
+body { margin:0; font-family:sans-serif; }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 10px; padding:10px; }
+figure { border:2px solid #ccc; background:#fff; padding:10px; }
+figure img { width:100%; height:auto; display:block; }
+figcaption { text-align:center; margin-top:8px; }
+
+/* Tablet view (>=772px): 2-column, circular figures, last spans */
+@media (min-width: 772px) {
+  .gallery { grid-template-columns: repeat(2,1fr); }
+  figure { border-radius:50%; }
+  .gallery figure:last-of-type { grid-column: span 2; }
+}
+
+/* Desktop view (>=992px): 3-column, no circle, every 3rd spans */
+@media (min-width: 992px) {
+  .gallery { grid-template-columns: repeat(3,1fr); }
+  figure { border-radius:0; }
+  .gallery figure:nth-of-type(3n) { grid-column: span 2; }
+}
+
+/* Prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body { background: #121212; color: #ffd700; }
+  figure { background: #222; border-color: black; color: #ffd700; }
+  figcaption { color: #ffd700; }
+}
